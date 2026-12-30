@@ -1,11 +1,16 @@
 # Menu Banana
 
-Sito statico Nuxt. I contenuti stanno in `content/*.json` e si modificano da `/admin` (Decap CMS);
+Sito statico Nuxt. I contenuti si modificano da `/admin` (Decap CMS);
 ogni salvataggio è un commit su `main` che fa ripartire la build Netlify.
+
+- `content/dishes/*.md`: un piatto per file; `category` è il nome del file della categoria.
+- `content/categories/*.md`: una categoria per file.
+- `content/info.json`: le info utili.
 
 ```bash
 npm install
 npm run dev
+node --test scripts/*.test.mjs
 ```
 
 ## Accesso all'admin (DecapBridge, una volta sola)
@@ -16,13 +21,3 @@ npm run dev
 4. Invita l'editor via email.
 
 Alla scadenza del token il salvataggio smette di funzionare: creane uno nuovo e aggiornalo su DecapBridge.
-
-## Import da Airtable (una volta sola)
-
-Esporta in CSV dalla "Grid view" le tabelle del menu e delle info, poi:
-
-```bash
-node scripts/import-airtable.mjs menu.csv info.csv
-```
-
-Test dello script: `node --test scripts/`

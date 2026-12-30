@@ -1,12 +1,10 @@
 <script lang="ts" setup>
-import menu from '~~/content/menu.json'
 import info from '~~/content/info.json'
 
-interface Dish { name: string, price?: string, description?: string, enabled?: boolean }
-
-const sections = ((menu.sections ?? []) as { title: string, dishes?: Dish[] }[])
-  .map(s => ({ title: s.title, dishes: (s.dishes ?? []).filter(d => d.enabled !== false) }))
-  .filter(s => s.dishes.length)
+const sections = buildMenu(
+  import.meta.glob<string>('~~/content/categories/*.md', { query: '?raw', import: 'default', eager: true }),
+  import.meta.glob<string>('~~/content/dishes/*.md', { query: '?raw', import: 'default', eager: true }),
+)
 const items = (info.items ?? []) as { key?: string, value: string }[]
 </script> 
 

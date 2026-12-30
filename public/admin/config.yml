@@ -23,33 +23,49 @@ locale: it
 media_folder: public/uploads
 public_folder: /uploads
 
+slug:
+  encoding: ascii
+  clean_accents: true
+
 collections:
+  - name: piatti
+    label: Piatti
+    label_singular: piatto
+    folder: content/dishes
+    create: true
+    identifier_field: name
+    summary: "{{name}} {{price}}"
+    sortable_fields: [order, name, category]
+    view_groups:
+      - { label: Categoria, field: category }
+    editor:
+      preview: false
+    fields:
+      - { label: Nome, name: name, widget: string }
+      - { label: Categoria, name: category, widget: relation, collection: categorie, value_field: "{{slug}}", search_fields: [title], display_fields: [title] }
+      - { label: Prezzo, name: price, widget: string, required: false }
+      - { label: Descrizione, name: description, widget: text, required: false }
+      - { label: Attivo, name: enabled, widget: boolean, default: true }
+      - { label: Ordine, name: order, widget: number, value_type: int, hint: "Posizione nella categoria: il più basso compare prima (10, 20, 30…)" }
+
+  - name: categorie
+    label: Categorie
+    label_singular: categoria
+    folder: content/categories
+    create: true
+    summary: "{{title}}"
+    sortable_fields: [order, title]
+    editor:
+      preview: false
+    fields:
+      - { label: Nome categoria, name: title, widget: string }
+      - { label: Ordine, name: order, widget: number, value_type: int, hint: "Posizione nel menu: il più basso compare prima (10, 20, 30…)" }
+
   - name: contenuti
     label: Contenuti
     editor:
       preview: false
     files:
-      - name: menu
-        label: Menu
-        file: content/menu.json
-        fields:
-          - label: Sezioni
-            label_singular: sezione
-            name: sections
-            widget: list
-            summary: "{{fields.title}}"
-            fields:
-              - { label: Nome sezione, name: title, widget: string }
-              - label: Piatti
-                label_singular: piatto
-                name: dishes
-                widget: list
-                summary: "{{fields.name}}"
-                fields:
-                  - { label: Nome, name: name, widget: string }
-                  - { label: Prezzo, name: price, widget: string, required: false }
-                  - { label: Descrizione, name: description, widget: text, required: false }
-                  - { label: Attivo, name: enabled, widget: boolean, default: true }
       - name: info
         label: Info utili
         file: content/info.json
