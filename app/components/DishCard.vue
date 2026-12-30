@@ -1,6 +1,7 @@
 <script setup lang="ts">
-const props = defineProps<{dish:any}>()
+import type { Dish } from '~/utils/menu'
 
+defineProps<{ dish: Dish }>()
 </script>
 <template>
   <div class="w-full md:w-64 h-full p-4 bg-primary shadow-lg border border-primary-600 rounded-md">

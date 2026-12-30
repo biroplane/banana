@@ -1,4 +1,14 @@
+import { readdirSync, readFileSync, writeFileSync } from "node:fs"
 import tailwindcss from "@tailwindcss/vite"
+import { parse } from "yaml"
+
+// Titoli e ordine delle categorie per la lista dell'admin (public/admin/list.js).
+writeFileSync('public/admin/categories.json', JSON.stringify(Object.fromEntries(
+  readdirSync('content/categories').map(file => [
+    file.replace(/\.md$/, ''),
+    parse(readFileSync(`content/categories/${file}`, 'utf8').split('---')[1]!),
+  ]),
+)))
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -7,6 +17,8 @@ export default defineNuxtConfig({
   ssr: true,
   app: {
     head: {
+      htmlAttrs: { lang: 'it' },
+      title: 'Banana - Menu',
       link: [{
         rel: "icon", type: "image/png", href: './favicon.png'
       }]
@@ -18,17 +30,13 @@ export default defineNuxtConfig({
       weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
     },
     families: [
-      { name: "Bebas Neue", provider: "google" },
+      { name: "Bebas Neue", provider: "none" }, // @font-face locale in typography.css
       { name: "gyparody", provider: "local" },
     ]
   },
   modules: [
     '@nuxt/eslint',
-    '@nuxt/fonts',
-    '@nuxt/icon',
-    '@nuxt/image',
-    '@vueuse/nuxt',
-    '@pinia/nuxt'
+    '@nuxt/fonts'
   ],
   vite: {
     plugins: [tailwindcss()]

@@ -5,8 +5,95 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Gestione menu</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap">
+  <style>
+    /* Decap non ha temi: si agganciano i nomi dei componenti nelle classi generate.
+       Ricontrollare se si aggiorna la versione di decap-cms qui sotto. */
+    :root { --giallo: #ffda34; --giallo-chiaro: #fff1ad; --nero: #232020; --carta: #fffdf5; --grigio: #55504a;
+      --titoli: 'Bebas Neue', Impact, sans-serif; }
+    html, body, [class*="-AppMainContainer"], [class*="-EditorContainer"], [class*="-StyledAuthenticationPage"] { background: var(--giallo) !important; }
+    ::selection { background: var(--nero); color: var(--giallo); }
+    :focus-visible { outline: 3px solid var(--nero) !important; outline-offset: 2px; }
+
+    /* Testata */
+    [class*="-AppHeader-"] :focus-visible { outline-color: var(--giallo) !important; }
+    [class*="-AppHeader-"] { background: var(--nero) !important; }
+    [class*="-AppHeader-"] :is(a, button),
+    [class*="-AppHeader-"] :is(a, button) span { color: var(--giallo) !important; }
+    [class*="-AppHeaderNavLink"] { font: 22px var(--titoli) !important; letter-spacing: .02em; }
+    [class*="-AppHeader-"] [class*="QuickNew"] { display: none; }
+    [class*="-AppHeaderLogo"] { background: var(--giallo); }
+    /* Il padding di Decap (12px 20px) azzera lo spazio per un logo stretto e alto. */
+    [class*="-AppHeaderLogo"] img { width: 40px !important; height: 52px !important; padding: 4px 8px !important; }
+    [class*="-CustomIconWrapper"] img { max-height: 40vh; }
+
+    /* Riquadri, menu raccolte, ricerca */
+    [class*="-SidebarContainer"], [class*="-CollectionTopContainer"] { background: transparent !important; box-shadow: none !important; }
+    [class*="-SidebarHeading"], [class*="-CollectionTopDescription"] { display: none; }
+    [class*="-SearchInput"] { background: var(--carta) !important; border: 2px solid var(--nero) !important; border-radius: 999px !important; min-height: 44px; }
+    [class*="-SidebarNavList"] li { margin-top: 6px; }
+    [class*="-SidebarNavLink-"] { font: 22px var(--titoli) !important; color: var(--nero) !important; border: 2px solid var(--nero) !important; border-radius: 999px; min-height: 44px; }
+    [class*="-SidebarNavLink-"].sidebar-active { background: var(--nero) !important; color: var(--giallo) !important; }
+    [class*="-CollectionTopHeading"] { font: 48px/1 var(--titoli) !important; color: var(--nero) !important; }
+    [class*="-CollectionTopNewButton"], [class*="-LoginButton"] { background: var(--nero) !important; color: var(--giallo) !important; font: 20px var(--titoli) !important; border-radius: 999px !important; }
+    [class*="-ControlButton"] { color: var(--nero) !important; }
+
+    /* Lista */
+    [class*="-ViewControlsSection"] { display: none !important; } /* griglia: non serve senza foto */
+    [class*="-ListCard-"] { background: var(--carta) !important; border-radius: 12px !important; box-shadow: none !important; margin-bottom: 6px !important; }
+    [class*="-ListCardLink"] { padding: 12px 16px !important; }
+    [class*="-ListCardTitle"] { color: var(--nero) !important; margin: 0 !important; }
+    [class*="-ListCardTitle"][data-name] { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; font-size: 0 !important; }
+    [class*="-ListCardTitle"][data-name]::before { content: attr(data-name); content: attr(data-name) / ""; grid-column: 1; font: 600 16px/1.3 system-ui, sans-serif; }
+    [class*="-ListCardTitle"][data-price]::after { content: attr(data-price); content: attr(data-price) / ""; grid-column: 2; grid-row: 1; font: 26px/1 var(--titoli); font-variant-numeric: tabular-nums; }
+    [class*="-TitleIcons"][data-category] { display: block; grid-column: 1; grid-row: 2; }
+    [class*="-TitleIcons"][data-category]::after { content: attr(data-category); font: 13px/1.6 system-ui, sans-serif; color: var(--grigio); }
+    li[data-section] { position: relative; overflow: visible !important; margin-top: 56px !important; }
+    li[data-section]::before { content: attr(data-section); position: absolute; left: 0; bottom: calc(100% + 6px); font: 34px/1 var(--titoli); text-transform: uppercase; color: var(--nero); }
+    li[data-off] { background: transparent !important; border: 2px dashed var(--nero); }
+    li[data-off] [class*="-ListCardTitle"]::before { content: attr(data-name) "  ·  NON ATTIVO"; color: var(--grigio); text-decoration: none; }
+    li[data-off] [class*="-ListCardTitle"]::after { color: var(--grigio); }
+
+    /* Form */
+    [class*="-NoPreviewContainer"] { background: transparent !important; box-shadow: none !important; }
+    [class*="-ControlContainer"] div:has(> [class*="-ToggleContainer"]) { background: none !important; border: 0 !important; padding: 0 !important; }
+    [class*="-ToolbarContainer"] { background: var(--carta) !important; }
+    [class*="-ControlContainer"] { margin-top: 20px !important; }
+    [class*="-FieldLabel"] { background: none !important; color: var(--nero) !important; font: 22px var(--titoli) !important; padding: 0 0 4px !important; text-transform: uppercase; }
+    [class*="-ControlPaneContainer"] :is(input:not([role="combobox"], [id^="react-select"]), textarea, [class$="-control"], [class*="-ToggleContainer"]) { background-color: var(--carta) !important; border: 2px solid var(--nero) !important; border-radius: 12px !important; }
+    [id^="price-field"] { font: 34px var(--titoli) !important; }
+    [class*="-FieldLabel"]::before, [class*="-FieldLabel"]::after { display: none !important; }
+    [class*="-ControlContainer"]:has([class*="-ControlErrorsList"] li) [class*="-FieldLabel"] { color: #b00020 !important; }
+    /* Interruttore grande: l'azione più frequente. */
+    [class*="-ControlPaneContainer"] [class*="-ToggleContainer"] { width: 100% !important; height: 60px !important; display: flex; align-items: center; justify-content: flex-start; padding: 0 16px !important; }
+    [class*="-ToggleContainer"] [class*="-ToggleBackground"] { width: 64px !important; height: 32px !important; border-radius: 999px !important; background: #8a847c !important; }
+    [class*="-ToggleContainer"] [class*="-ToggleHandle"] { position: absolute; top: 16px !important; left: 20px; width: 24px !important; height: 24px !important; background: #fff !important; transform: none !important; transition: left .2s cubic-bezier(.16, 1, .3, 1); }
+    [class*="-ToggleContainer"][aria-checked="true"] [class*="-ToggleBackground"] { background: var(--nero) !important; }
+    [class*="-ToggleContainer"][aria-checked="true"] [class*="-ToggleHandle"] { left: 52px; background: var(--giallo) !important; }
+    [class*="-ToggleContainer"]::after { content: 'NON NEL MENU'; margin-left: 16px; font: 22px var(--titoli); color: var(--nero); }
+    [class*="-ToggleContainer"][aria-checked="true"]::after { content: 'NEL MENU'; }
+
+    @media (max-width: 799px) {
+      [class*="-EditorContainer"] { min-width: 0 !important; overflow: auto !important; padding-top: 0 !important; }
+      [class*="-ToolbarContainer"] { position: sticky !important; min-width: 0 !important; height: auto !important; flex-wrap: wrap; }
+      [class*="-ToolbarSectionMain"] { flex-wrap: wrap; order: 3; flex-basis: 100%; padding: 0 8px !important; }
+      [class*="-ToolbarSectionBackLink"] { border: 0 !important; flex: 1; }
+      [class*="-ToolbarSectionMeta"] { border: 0 !important; }
+      [class*="-ToolbarSectionMeta"] [class*="SiteLink"] { display: none; }
+      [class*="-ToolbarContainer"] button { min-height: 44px; }
+      [class*="-ControlPaneContainer"] { padding: 0 12px 16px !important; }
+
+      [class*="-SidebarContainer"] { padding: 12px 0 0 !important; max-height: none !important; }
+      [class*="-SidebarNavList"] { display: flex; margin-top: 8px !important; }
+      [class*="-SidebarNavList"] li { flex: 1; }
+      [class*="-SidebarNavList"] { gap: 6px; }
+      [class*="-SidebarNavLink-"] { justify-content: center; padding: 8px !important; }
+      [class*="-SidebarNavLink-"] > span { display: none; }
+    }
+  </style>
 </head>
 <body>
-  <script src="https://unpkg.com/decap-cms@3.20.0/dist/decap-cms.js"></script>
+  <script src="/admin/list.js"></script>
+  <script src="https://unpkg.com/decap-cms@3.20.0/dist/decap-cms.js" integrity="sha384-HwuwUUFG7xQ+KVx/w3JXTR0f8lFB70dK+z1dLpZcbwrE2d8r6b18AxDgX4iuUl12" crossorigin="anonymous"></script>
 </body>
 </html>

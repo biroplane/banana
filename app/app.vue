@@ -22,13 +22,12 @@ const items = (info.items ?? []) as { key?: string, value: string }[]
 
     </li>
   </ul>
-  <ul class="mt-8 font-heading">
-    <li class="font-bold text-3xl">Info utili</li>
-    <li v-for="(conf,c) in items" :key="c" class="flex items-baseline font-[300]  gap-2">
-    <dt v-if="conf.key" class="text-xl">{{ conf.key }} :</dt>
-
-    <dl :class="{'mt-8':!conf.key}" class="font-medium font-sans">{{ conf.value }}</dl>
-</li>
-  </ul>
+  <h2 class="mt-8 font-heading font-bold text-3xl">Info utili</h2>
+  <dl class="font-heading">
+    <div v-for="(conf,c) in items" :key="c" class="flex items-baseline font-[300]  gap-2">
+      <dt v-if="conf.key" class="text-xl">{{ conf.key }} :</dt>
+      <dd :class="{'mt-8':!conf.key}" class="font-medium font-sans">{{ conf.value }}</dd>
+    </div>
+  </dl>
   </div>
 </template>

@@ -1,5 +1,5 @@
 [build]
-  command = "npm run generate"
+  command = "node --test scripts/*.test.mjs && npm run generate"
   publish = "dist"
 
 [build.environment]
