@@ -17,7 +17,6 @@
     "@pinia/nuxt": "^1.0.2",
     "@tailwindcss/vite": "^4.3.3",
     "@vueuse/nuxt": "^15.0.0",
-    "airtable": "^0.12.2",
     "eslint": "^10.11.0",
     "nuxt": "^4.5.2",
     "pinia": "^4.0.3",

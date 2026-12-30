@@ -1,0 +1,64 @@
+# Login e accesso al repo tramite DecapBridge (PKCE).
+# commit_messages di DecapBridge omesso: scriverebbe nome ed email dell'editor in un repo pubblico.
+backend:
+  name: git-gateway
+  repo: biroplane/banana
+  branch: main
+  auth_type: pkce
+  base_url: https://auth.decapbridge.com
+  auth_endpoint: /sites/df4d0883-6525-4b79-aac3-af4acd2ccf65/pkce
+  auth_token_endpoint: /sites/df4d0883-6525-4b79-aac3-af4acd2ccf65/token
+  gateway_url: https://gateway.decapbridge.com
+
+auth:
+  email_claim: email
+  first_name_claim: first_name
+  last_name_claim: last_name
+  avatar_url_claim: avatar_url
+
+logo_url: https://decapbridge.com/decapcms-with-bridge.svg
+site_url: https://banana-terlizzi.netlify.app
+
+locale: it
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: contenuti
+    label: Contenuti
+    editor:
+      preview: false
+    files:
+      - name: menu
+        label: Menu
+        file: content/menu.json
+        fields:
+          - label: Sezioni
+            label_singular: sezione
+            name: sections
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Nome sezione, name: title, widget: string }
+              - label: Piatti
+                label_singular: piatto
+                name: dishes
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: Nome, name: name, widget: string }
+                  - { label: Prezzo, name: price, widget: string, required: false }
+                  - { label: Descrizione, name: description, widget: text, required: false }
+                  - { label: Attivo, name: enabled, widget: boolean, default: true }
+      - name: info
+        label: Info utili
+        file: content/info.json
+        fields:
+          - label: Voci
+            label_singular: voce
+            name: items
+            widget: list
+            summary: "{{fields.key}} {{fields.value}}"
+            fields:
+              - { label: Etichetta, name: key, widget: string, required: false }
+              - { label: Testo, name: value, widget: string }

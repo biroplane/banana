@@ -1,75 +1,28 @@
-# Nuxt Minimal Starter
+# Menu Banana
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
-
-## Setup
-
-Make sure to install dependencies:
+Sito statico Nuxt. I contenuti stanno in `content/*.json` e si modificano da `/admin` (Decap CMS);
+ogni salvataggio è un commit su `main` che fa ripartire la build Netlify.
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+## Accesso all'admin (DecapBridge, una volta sola)
 
-Build the application for production:
+1. Crea un fine-grained token GitHub limitato a questo repo, permesso **Contents: read and write**.
+2. Su https://decapbridge.com aggiungi il sito (`biroplane/banana`) e incolla il token.
+3. Copia il blocco `backend` generato in `public/admin/config.yml`.
+4. Invita l'editor via email.
+
+Alla scadenza del token il salvataggio smette di funzionare: creane uno nuovo e aggiornalo su DecapBridge.
+
+## Import da Airtable (una volta sola)
+
+Esporta in CSV dalla "Grid view" le tabelle del menu e delle info, poi:
 
 ```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+node scripts/import-airtable.mjs menu.csv info.csv
 ```
 
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Test dello script: `node --test scripts/`

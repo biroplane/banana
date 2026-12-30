@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "key": "wi-fi",
+      "value": "Banana Ospiti"
+    },
+    {
+      "key": "password",
+      "value": "BananaTerlizzi"
+    },
+    {
+      "key": "coperto",
+      "value": "+1 euro"
+    },
+    {
+      "key": "Servizio torta",
+      "value": "+1 euro"
+    },
+    {
+      "key": "Mozzarella senza lattosio",
+      "value": "+2 euro"
+    },
+    {
+      "key": "",
+      "value": "Gentili ospiti vi invitiamo a comunicare allergie o intolleranze alimentari al personale di sala che vi fornirà il libro degli allergeni e menù ingredienti"
+    }
+  ]
+}
